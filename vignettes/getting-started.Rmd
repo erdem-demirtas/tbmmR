@@ -1,0 +1,27 @@
+---
+title: "Getting started with tbmmR"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with tbmmR}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, eval = FALSE}
+library(tbmmR); library(dplyr); library(ggplot2)
+
+core <- tbmm_core() |> tbmm_clean()
+
+# Party share of words per decade
+core |>
+  count(decade, wiki_parti, wt = word_count, name = "words") |>
+  group_by(decade) |> mutate(share = words / sum(words)) |>
+  ggplot(aes(decade, share, fill = wiki_parti)) + geom_col()
+
+# Female speech share per decade (roster-derived annotation)
+core |> group_by(decade) |> summarise(f = mean(gender == "F"))
+```
+
+Key practices (from the corpus README): the core excludes turns under 50
+words by construction; keep `TBMM`/`MILLET` chambers for linkage-based
+analysis; excluded flagged rows account for ~4.8% of core words.
